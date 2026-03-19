@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuidar Bem — Cuidado com Amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --blue: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-dark: #1D4ED8;
+  --blue-subtle: #EFF6FF;
+  --green: #10B981;
+  --green-light: #34D399;
+  --green-dark: #059669;
+  --green-subtle: #ECFDF5;
+  --red: #EF4444;
+  --red-subtle: #FEF2F2;
+  --orange: #F59E0B;
+  --orange-subtle: #FFFBEB;
+  --white: #FFFFFF;
+  --gray-50: #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --gray-700: #374151;
+  --gray-800: #1F2937;
+  --gray-900: #111827;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.03);
+  --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.15);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* DARK MODE */
+body.dark {
+  --white: #111827;
+  --gray-50: #1F2937;
+  --gray-100: #374151;
+  --gray-200: #4B5563;
+  --gray-300: #6B7280;
+  --gray-400: #9CA3AF;
+  --gray-500: #D1D5DB;
+  --gray-600: #E5E7EB;
+  --gray-700: #F3F4F6;
+  --gray-800: #F9FAFB;
+  --gray-900: #FFFFFF;
+  --blue-subtle: #1e3a5f;
+  --green-subtle: #064e3b;
+  --red-subtle: #450a0a;
+  --orange-subtle: #431407;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+button { cursor: pointer; font-family: inherit; border: none; }
+input, select, textarea { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.3); } 28% { transform: scale(1); } 42% { transform: scale(1.3); } 70% { transform: scale(1); } }
+@keyframes ripple { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes notifSlide { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes progressFill { from { width: 0; } to { width: var(--target-width); } }
+
+.animate-fade { animation: fadeIn 0.4s ease both; }
+.animate-slide { animation: slideIn 0.4s ease both; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-heartbeat { animation: heartbeat 2s ease-in-out infinite; }
+
+/* Stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+
+/* ===== SCREENS ===== */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ===== LANDING SCREEN ===== */
+#screen-landing {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e40af 0%, #2563EB 40%, #0891b2 100%);
+  position: relative;
+  overflow: hidden;
+}
+#screen-landing::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  border-radius: 50%;
+}
+#screen-landing::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  bottom: -50px; left: -50px;
+  border-radius: 50%;
+}
+.landing-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeIn 0.8s ease;
+}
+.landing-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.landing-logo-icon {
+  width: 64px; height: 64px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.landing-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.landing-title span { color: #6ee7b7; }
+.landing-subtitle {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 48px;
+}
+.landing-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.landing-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-xl);
+  padding: 36px 48px;
+  cursor: pointer;
+  transition: var(--transition-slow);
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.landing-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: var(--transition);
+}
+.landing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 32px 64px rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.18);
+}
+.landing-card-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.landing-card-icon.blue { background: rgba(59,130,246,0.3); }
+.landing-card-icon.green { background: rgba(16,185,129,0.3); }
+.landing-card h3 { font-size: 1.3rem; font-weight: 700; color: white; }
+.landing-card p { font-size: 0.9rem; color: rgba(255,255,255,0.7); text-align: center; }
+
+/* ===== AUTH SCREENS ===== */
+#screen-login, #screen-register {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-50);
+  padding: 20px;
+}
+.auth-box {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-xl);
+  animation: fadeIn 0.5s ease;
+}
+.auth-header { text-align: center; margin-bottom: 32px; }
+.auth-logo {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.auth-title { font-size: 1.6rem; font-weight: 700; color: var(--gray-900); }
+.auth-subtitle { font-size: 0.9rem; color: var(--gray-500); margin-top: 4px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  color: var(--gray-900);
+  background: var(--white);
+  transition: var(--transition);
+  outline: none;
+}
+.form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  color: var(--gray-900);
+  background: var(--white);
+  transition: var(--transition);
+  outline: none;
+  appearance: none;
+}
+.form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  color: white;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+  width: 100%;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.4); }
+.btn-primary:active { transform: translateY(0); }
+.btn-green {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: white;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+  width: 100%;
+}
+.btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,0.4); }
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--gray-200);
+  color: var(--gray-700);
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+.btn-icon {
+  width: 36px; height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+  color: var(--gray-600);
+}
+.btn-icon:hover { background: var(--gray-200); }
+.btn-danger {
+  background: var(--red-subtle);
+  color: var(--red);
+  border: 1px solid rgba(239,68,68,0.2);
+}
+.btn-danger:hover { background: var(--red); color: white; }
+.auth-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+.auth-link a { color: var(--blue); font-weight: 600; cursor: pointer; }
+.auth-link a:hover { text-decoration: underline; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.type-badge.responsible { background: var(--blue-subtle); color: var(--blue); }
+.type-badge.elderly { background: var(--green-subtle); color: var(--green-dark); }
+
+/* ===== APP LAYOUT ===== */
+#screen-app {
+  flex-direction: column;
+  min-height: 100vh;
+}
+.app-wrapper {
+  display: flex;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 260px;
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.sidebar-header {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sidebar-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.sidebar-logo-text { font-size: 1.1rem; font-weight: 800; color: var(--gray-900); }
+.sidebar-logo-text span { color: var(--blue); }
+.sidebar-user {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sidebar-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-subtle), var(--green-subtle));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  border: 2px solid var(--gray-200);
+  flex-shrink: 0;
+}
+.sidebar-user-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+.sidebar-user-role { font-size: 0.75rem; color: var(--gray-500); }
+.sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+.nav-group { margin-bottom: 24px; }
+.nav-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-400);
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 2px;
+  position: relative;
+}
+.nav-item:hover { background: var(--gray-100); color: var(--gray-900); }
+.nav-item.active {
+  background: var(--blue-subtle);
+  color: var(--blue);
+  font-weight: 600;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 60%;
+  background: var(--blue);
+  border-radius: 0 2px 2px 0;
+}
+.nav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  min-width: 20px;
+  text-align: center;
+}
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sidebar-footer-item:hover { background: var(--gray-100); color: var(--gray-900); }
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+.toggle-switch {
+  width: 40px; height: 22px;
+  background: var(--gray-300);
+  border-radius: var(--radius-full);
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.toggle-switch.on { background: var(--blue); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  background: white;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.toggle-switch.on::after { transform: translateX(18px); }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-title { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); }
+.topbar-subtitle { font-size: 0.8rem; color: var(--gray-500); }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.notif-btn {
+  position: relative;
+  width: 40px; height: 40px;
+  border-radius: var(--radius);
+  background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  font-size: 1.1rem;
+}
+.notif-btn:hover { background: var(--gray-200); }
+.notif-dot {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 8px; height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+}
+.hamburger {
+  display: none;
+  width: 40px; height: 40px;
+  border-radius: var(--radius);
+  background: var(--gray-100);
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  border: none;
+  font-size: 1.2rem;
+}
+.page-content {
+  flex: 1;
+  padding: 32px;
+  animation: fadeIn 0.35s ease;
+}
+
+/* ===== PAGES (tabs) ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== DASHBOARD ===== */
+.dashboard-welcome {
+  margin-bottom: 28px;
+}
+.dashboard-welcome h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+.dashboard-welcome p { color: var(--gray-500); margin-top: 4px; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: var(--transition);
+  animation: fadeIn 0.4s ease both;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.stat-icon.blue { background: var(--blue-subtle); }
+.stat-icon.green { background: var(--green-subtle); }
+.stat-icon.orange { background: var(--orange-subtle); }
+.stat-icon.red { background: var(--red-subtle); }
+.stat-value { font-size: 1.8rem; font-weight: 800; color: var(--gray-900); }
+.stat-label { font-size: 0.8rem; color: var(--gray-500); font-weight: 500; }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeIn 0.4s ease both;
+}
+.card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title { font-size: 1rem; font-weight: 700; color: var(--gray-900); display: flex; align-items: center; gap: 8px; }
+.card-body { padding: 20px 24px; }
+.elderly-profile-card {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease;
+}
+.elderly-profile-card::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+}
+.elderly-avatar-lg {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  border: 3px solid rgba(255,255,255,0.3);
+  flex-shrink: 0;
+}
+.elderly-info h3 { font-size: 1.4rem; font-weight: 700; }
+.elderly-info p { opacity: 0.8; font-size: 0.9rem; margin-top: 2px; }
+.elderly-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.elderly-tag {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-left: 12px;
+}
+.status-badge.active { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(110,231,183,0.3); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+  transition: var(--transition);
+}
+.task-item:last-child { border-bottom: none; }
+.task-check {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--gray-300);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+  font-size: 0.75rem;
+}
+.task-check.done { background: var(--green); border-color: var(--green); color: white; }
+.task-check:hover:not(.done) { border-color: var(--blue); }
+.task-text { flex: 1; font-size: 0.9rem; color: var(--gray-700); }
+.task-text.done { text-decoration: line-through; color: var(--gray-400); }
+.task-time { font-size: 0.78rem; color: var(--gray-400); font-weight: 500; white-space: nowrap; }
+.task-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+.task-category.med { background: var(--blue-subtle); color: var(--blue); }
+.task-category.health { background: var(--green-subtle); color: var(--green-dark); }
+.task-category.hygiene { background: var(--orange-subtle); color: var(--orange); }
+.med-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  transition: var(--transition);
+}
+.med-item:hover { background: var(--blue-subtle); }
+.med-icon { font-size: 1.3rem; flex-shrink: 0; }
+.med-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+.med-dose { font-size: 0.78rem; color: var(--gray-500); }
+.med-time {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-subtle);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* ===== MODALS ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: var(--shadow-xl);
+  animation: fadeIn 0.3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.modal-title { font-size: 1.2rem; font-weight: 700; color: var(--gray-900); }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  color: var(--gray-500);
+  transition: var(--transition);
+}
+.modal-close:hover { background: var(--gray-200); color: var(--gray-900); }
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.modal-footer .btn { flex: 1; }
+
+/* ===== SECTIONS ===== */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.section-title { font-size: 1.2rem; font-weight: 700; color: var(--gray-900); }
+.section-subtitle { font-size: 0.85rem; color: var(--gray-500); margin-top: 2px; }
+.table-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.table { width: 100%; border-collapse: collapse; }
+.table th {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.table td {
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  color: var(--gray-700);
+  border-bottom: 1px solid var(--gray-100);
+}
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--gray-50); }
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--gray-400);
+}
+.empty-state-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-state-text { font-size: 1rem; color: var(--gray-500); }
+.empty-state-sub { font-size: 0.85rem; color: var(--gray-400); margin-top: 4px; }
+
+/* ===== NOTIFICATIONS PANEL ===== */
+.notif-panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 360px;
+  background: var(--white);
+  box-shadow: var(--shadow-xl);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.notif-panel.open { display: flex; transform: translateX(0); }
+.notif-panel-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.notif-panel-title { font-size: 1rem; font-weight: 700; }
+.notif-list { flex: 1; overflow-y: auto; padding: 12px; }
+.notif-item {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  border-left: 3px solid transparent;
+  background: var(--gray-50);
+  cursor: pointer;
+  transition: var(--transition);
+  animation: slideIn 0.3s ease both;
+}
+.notif-item:hover { background: var(--gray-100); }
+.notif-item.unread { background: var(--blue-subtle); border-left-color: var(--blue); }
+.notif-item.urgent { background: var(--red-subtle); border-left-color: var(--red); }
+.notif-icon { font-size: 1.2rem; margin-bottom: 4px; }
+.notif-text { font-size: 0.88rem; font-weight: 600; color: var(--gray-900); }
+.notif-sub { font-size: 0.78rem; color: var(--gray-500); margin-top: 2px; }
+.notif-time { font-size: 0.72rem; color: var(--gray-400); margin-top: 6px; }
+
+/* ===== TOAST ===== */
+.toast-container {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+.toast {
+  background: var(--gray-900);
+  color: white;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: notifSlide 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.toast.success { background: var(--green-dark); }
+.toast.warning { background: var(--orange); }
+.toast.error { background: var(--red); }
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  background: var(--gray-200);
+  border-radius: var(--radius-full);
+  height: 8px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-fill.blue { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+.progress-fill.green { background: linear-gradient(90deg, var(--green-dark), var(--green)); }
+
+/* ===== ELDERLY SCREEN ===== */
+#screen-elderly {
+  flex-direction: column;
+  background: linear-gradient(160deg, #f0f9ff 0%, #ecfdf5 100%);
+  min-height: 100vh;
+}
+.elderly-app {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+.elderly-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeIn 0.5s ease;
+}
+.elderly-logo {
+  width: 70px; height: 70px;
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 12px 30px rgba(37,99,235,0.3);
+}
+.elderly-greeting {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  line-height: 1.2;
+}
+.elderly-greeting span { color: var(--blue); }
+.elderly-time {
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--gray-700);
+  font-family: 'Lora', serif;
+  margin-top: 8px;
+}
+.elderly-date { font-size: 1rem; color: var(--gray-500); margin-top: 4px; }
+.sos-btn {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 0 0 12px rgba(239,68,68,0.15), 0 0 0 24px rgba(239,68,68,0.07), 0 20px 60px rgba(239,68,68,0.4);
+  transition: var(--transition-slow);
+  color: white;
+  margin: 20px auto 40px;
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+}
+.sos-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 16px rgba(239,68,68,0.2), 0 0 0 32px rgba(239,68,68,0.1), 0 24px 70px rgba(239,68,68,0.5);
+}
+.sos-btn:active { transform: scale(0.97); }
+.sos-btn .sos-icon { font-size: 3rem; }
+.sos-btn .sos-text { font-size: 1rem; font-weight: 800; letter-spacing: 0.05em; }
+.sos-pulse {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 3px solid rgba(239,68,68,0.4);
+  animation: ripple 2s ease-out infinite;
+}
+.elderly-tasks-section {
+  width: 100%;
+  animation: fadeIn 0.6s ease;
+}
+.elderly-task-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.elderly-task-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.elderly-task-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.elderly-task-name { font-size: 1rem; font-weight: 700; color: var(--gray-900); }
+.elderly-task-time { font-size: 0.85rem; color: var(--gray-500); margin-top: 2px; }
+.elderly-logout {
+  margin-top: 24px;
+  color: var(--gray-400);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+}
+.elderly-logout:hover { color: var(--gray-700); background: var(--gray-200); }
+
+/* ===== FORM GROUPS ===== */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-actions { display: flex; gap: 12px; margin-top: 20px; }
+.form-actions .btn { flex: 1; }
+.inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--blue-subtle);
+  color: var(--blue);
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+.inline-btn:hover { background: var(--blue); color: white; }
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===== FAMILY CARDS ===== */
+.family-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  transition: var(--transition);
+  animation: fadeIn 0.4s ease both;
+}
+.family-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.family-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-subtle), var(--blue-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  border: 2px solid var(--gray-200);
+  flex-shrink: 0;
+}
+.family-name { font-size: 1rem; font-weight: 700; color: var(--gray-900); }
+.family-rel { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+.family-phone {
+  font-size: 0.85rem;
+  color: var(--green-dark);
+  font-weight: 600;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.family-actions { margin-left: auto; display: flex; gap: 8px; }
+
+/* ===== CONSULT CARDS ===== */
+.consult-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--blue);
+  transition: var(--transition);
+  animation: fadeIn 0.4s ease both;
+}
+.consult-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.consult-date-badge {
+  min-width: 60px;
+  text-align: center;
+  padding: 10px;
+  background: var(--blue-subtle);
+  border-radius: var(--radius);
+}
+.consult-date-day { font-size: 1.6rem; font-weight: 800; color: var(--blue); line-height: 1; }
+.consult-date-month { font-size: 0.7rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; }
+.consult-info { flex: 1; }
+.consult-doctor { font-size: 1rem; font-weight: 700; color: var(--gray-900); }
+.consult-specialty { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+.consult-loc { font-size: 0.82rem; color: var(--gray-600); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+.consult-time {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* ===== WHATSAPP ===== */
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  background: #25D366;
+  color: white;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+}
+.wa-btn:hover { background: #1da851; transform: translateY(-1px); }
+
+/* ===== HEALTH DATA ===== */
+.health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.health-metric {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: var(--transition);
+}
+.health-metric:hover { transform: translateY(-2px); }
+.health-metric-icon { font-size: 2rem; margin-bottom: 8px; }
+.health-metric-value { font-size: 1.5rem; font-weight: 800; color: var(--gray-900); }
+.health-metric-label { font-size: 0.78rem; color: var(--gray-500); margin-top: 2px; }
+
+/* ===== ROUTINE PAGE ===== */
+.routine-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.day-nav { display: flex; align-items: center; gap: 12px; }
+.day-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius);
+  background: var(--gray-100);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-600);
+  transition: var(--transition);
+  font-size: 1rem;
+}
+.day-btn:hover { background: var(--blue-subtle); color: var(--blue); }
+.day-display { font-size: 1rem; font-weight: 700; color: var(--gray-900); min-width: 160px; text-align: center; }
+.task-full-item {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-100);
+  transition: var(--transition);
+  animation: fadeIn 0.3s ease both;
+}
+.task-full-item:hover { box-shadow: var(--shadow); border-color: var(--gray-200); }
+.task-full-item.done-task { opacity: 0.6; }
+.task-full-check {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--gray-300);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+  font-size: 0.8rem;
+}
+.task-full-check.done { background: var(--green); border-color: var(--green); color: white; }
+.task-full-check:hover:not(.done) { border-color: var(--green); background: var(--green-subtle); }
+.task-full-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.task-full-info { flex: 1; }
+.task-full-name { font-size: 0.95rem; font-weight: 600; color: var(--gray-900); }
+.task-full-desc { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+.task-full-actions { display: flex; gap: 6px; }
+
+/* ===== MOBILE ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 99;
+}
+.sidebar-overlay.open { display: block; }
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .hamburger { display: flex; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .page-content { padding: 20px 16px; }
+  .topbar { padding: 14px 16px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .landing-cards { flex-direction: column; }
+  .auth-box { padding: 32px 24px; }
+  .notif-panel { width: 100%; }
+  .elderly-time { font-size: 2.2rem; }
+  .sos-btn { width: 170px; height: 170px; }
+}
+
+/* ===== LOADING SPINNER ===== */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* ===== TAGS / PILLS ===== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.pill.blue { background: var(--blue-subtle); color: var(--blue); }
+.pill.green { background: var(--green-subtle); color: var(--green-dark); }
+.pill.orange { background: var(--orange-subtle); color: var(--orange); }
+.pill.red { background: var(--red-subtle); color: var(--red); }
+.pill.gray { background: var(--gray-100); color: var(--gray-600); }
+
+/* ===== SETTINGS ===== */
+.settings-section { margin-bottom: 28px; }
+.settings-section-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-400); margin-bottom: 12px; }
+.settings-item {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-100);
+  transition: var(--transition);
+}
+.settings-item:hover { border-color: var(--gray-200); box-shadow: var(--shadow); }
+.settings-item-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.settings-item-info { flex: 1; }
+.settings-item-title { font-size: 0.92rem; font-weight: 600; color: var(--gray-900); }
+.settings-item-desc { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+
+/* ===== ACTIVITY LOG ===== */
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-top: 5px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--blue-subtle);
+}
+.activity-dot.green { background: var(--green); box-shadow: 0 0 0 3px var(--green-subtle); }
+.activity-dot.orange { background: var(--orange); box-shadow: 0 0 0 3px var(--orange-subtle); }
+.activity-text { font-size: 0.88rem; color: var(--gray-700); font-weight: 500; }
+.activity-time { font-size: 0.75rem; color: var(--gray-400); margin-top: 3px; }
+
+/* ===== CHART AREA ===== */
+.chart-placeholder {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  overflow: hidden;
+}
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 120px;
+  width: 100%;
+}
+.chart-bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  min-height: 8px;
+  transition: height 1s cubic-bezier(0.4,0,0.2,1);
+}
+.chart-bar.blue { background: linear-gradient(to top, var(--blue-dark), var(--blue-light)); }
+.chart-bar.green { background: linear-gradient(to top, var(--green-dark), var(--green-light)); }
+
+/* ===== WHATSAPP SIMULATION ===== */
+.wa-preview {
+  background: #e5ddd5;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 0.85rem;
+  color: var(--gray-800);
+  position: relative;
+}
+.wa-preview::before {
+  content: '📱 Prévia da mensagem';
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gray-500);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.wa-bubble {
+  background: white;
+  border-radius: 0 12px 12px 12px;
+  padding: 10px 14px;
+  max-width: 80%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.wa-bubble-time { font-size: 0.7rem; color: var(--gray-400); text-align: right; margin-top: 4px; }
+
+/* ===== SEPARATOR ===== */
+.separator { border: none; border-top: 1px solid var(--gray-100); margin: 20px 0; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.gap-2 { gap: 8px; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.flex-wrap { flex-wrap: wrap; }
+.text-sm { font-size: 0.85rem; }
+.text-xs { font-size: 0.75rem; }
+.text-muted { color: var(--gray-500); }
+.font-bold { font-weight: 700; }
+.w-full { width: 100%; }
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.78rem;
+  color: var(--gray-400);
+  border-top: 1px solid var(--gray-100);
+  background: var(--white);
+  margin-left: 260px;
+}
+@media (max-width: 768px) { .app-footer { margin-left: 0; } }
+.elderly-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.78rem;
+  color: var(--gray-400);
+}
+.landing-footer {
+  position: absolute;
+  bottom: 20px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+<body>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== NOTIFICATION PANEL ===== -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <div style="font-size:1rem;font-weight:700;color:var(--gray-900)">🔔 Notificações</div>
+    <button class="modal-close" onclick="toggleNotifPanel()">✕</button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- Task Modal -->
+<div class="modal-overlay" id="modalTask">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTaskTitle">Nova Tarefa</div>
+      <button class="modal-close" onclick="closeModal('modalTask')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nome da Tarefa *</label>
+      <input class="form-input" id="taskName" placeholder="Ex: Tomar Losartana 50mg">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Horário *</label>
+        <input class="form-input" id="taskTime" type="time">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Categoria</label>
+        <select class="form-select" id="taskCategory">
+          <option value="med">💊 Medicamento</option>
+          <option value="health">❤️ Saúde</option>
+          <option value="hygiene">🚿 Higiene</option>
+          <option value="activity">🏃 Atividade</option>
+          <option value="other">📌 Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descrição / Observação</label>
+      <input class="form-input" id="taskDesc" placeholder="Ex: Com água, após o café da manhã">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Lembrete (minutos antes)</label>
+      <select class="form-select" id="taskReminder">
+        <option value="0">Sem lembrete</option>
+        <option value="10">10 minutos antes</option>
+        <option value="20" selected>20 minutos antes</option>
+        <option value="30">30 minutos antes</option>
+        <option value="60">1 hora antes</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalTask')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveTask()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Family Modal -->
+<div class="modal-overlay" id="modalFamily">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Adicionar Familiar / Responsável</div>
+      <button class="modal-close" onclick="closeModal('modalFamily')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nome completo *</label>
+      <input class="form-input" id="familyName" placeholder="Ex: Maria Silva">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">WhatsApp *</label>
+        <input class="form-input" id="familyPhone" placeholder="+55 31 98888-0000" type="tel">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Relação</label>
+        <select class="form-select" id="familyRel">
+          <option>Filho(a)</option>
+          <option>Esposo(a)</option>
+          <option>Neto(a)</option>
+          <option>Cuidador(a)</option>
+          <option>Amigo(a)</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalFamily')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveFamily()">➕ Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Consult Modal -->
+<div class="modal-overlay" id="modalConsult">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Novo Agendamento</div>
+      <button class="modal-close" onclick="closeModal('modalConsult')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Médico / Especialista *</label>
+      <input class="form-input" id="consultDoctor" placeholder="Ex: Dr. Carlos Mendes">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Especialidade</label>
+      <input class="form-input" id="consultSpec" placeholder="Ex: Cardiologia">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Data *</label>
+        <input class="form-input" id="consultDate" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Horário *</label>
+        <input class="form-input" id="consultTime" type="time">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Local / Clínica</label>
+      <input class="form-input" id="consultLocal" placeholder="Ex: Hospital Santa Casa, sala 203">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalConsult')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveConsult()">📅 Agendar</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Modal -->
+<div class="modal-overlay" id="modalWA">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📲 Enviar Mensagem WhatsApp</div>
+      <button class="modal-close" onclick="closeModal('modalWA')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Destinatário</label>
+      <select class="form-select" id="waRecipient"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mensagem</label>
+      <textarea class="form-input" id="waMessage" rows="3" placeholder="Digite a mensagem..."></textarea>
+    </div>
+    <div class="wa-preview" id="waPreview">
+      <div class="wa-bubble">
+        <span id="waPreviewText">Sua mensagem aparecerá aqui</span>
+        <div class="wa-bubble-time">agora ✓✓</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalWA')">Cancelar</button>
+      <button class="btn wa-btn" style="flex:1" onclick="sendWA()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SOS Confirmation Modal -->
+<div class="modal-overlay" id="modalSOS">
+  <div class="modal" style="text-align:center;max-width:380px">
+    <div style="font-size:4rem;margin-bottom:16px">🚨</div>
+    <div class="modal-title" style="font-size:1.4rem;margin-bottom:8px">Confirmar Pedido de Socorro</div>
+    <p style="color:var(--gray-500);font-size:0.9rem;margin-bottom:24px">Uma mensagem de socorro será enviada para todos os seus responsáveis cadastrados via WhatsApp.</p>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalSOS')">Cancelar</button>
+      <button class="btn" style="flex:1;background:var(--red);color:white;box-shadow:0 4px 12px rgba(239,68,68,0.3)" onclick="confirmSOS()">🚨 Confirmar Socorro</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LANDING SCREEN ===== -->
+<div class="screen active" id="screen-landing">
+  <div class="landing-content">
+    <div class="landing-logo">
+      <div class="landing-logo-icon">
+        <svg width="36" height="36" fill="none" viewBox="0 0 36 36">
+          <path d="M18 8C18 8 8 13 8 21a10 10 0 0020 0C28 13 18 8 18 8z" fill="rgba(255,255,255,0.9)"/>
+          <path d="M15 20l2 2 4-4" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="landing-title">Cuidar <span>Bem</span></h1>
+    <p class="landing-subtitle">Cuidado com amor, segurança e tecnologia</p>
+    <div class="landing-cards">
+      <div class="landing-card" onclick="goToLogin('responsible')">
+        <div class="landing-card-icon blue">👨‍👩‍👧</div>
+        <h3>Sou Responsável</h3>
+        <p>Gerencie a rotina, saúde e bem-estar do idoso</p>
+      </div>
+      <div class="landing-card" onclick="goToLogin('elderly')">
+        <div class="landing-card-icon green">👴</div>
+        <h3>Sou Idoso</h3>
+        <p>Acesse suas tarefas e peça ajuda rapidamente</p>
+      </div>
+    </div>
+  </div>
+  <div class="landing-footer">Desenvolvido por Pedro Nascimento</div>
+</div>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="screen" id="screen-login" style="flex-direction:column;align-items:center;justify-content:center;background:var(--gray-50);padding:20px">
+  <div class="auth-box">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+          <path d="M14 4C14 4 5 8 5 15a9 9 0 0018 0C23 8 14 4 14 4z" fill="white"/>
+          <path d="M11 14l2 2 4-4" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="auth-title">Bem-vindo de volta</h2>
+      <p class="auth-subtitle">Entre na sua conta para continuar</p>
+      <div id="loginTypeBadge" class="type-badge responsible" style="margin-top:12px">
+        <span>👨‍👩‍👧</span> <span id="loginTypeText">Responsável</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input class="form-input" id="loginEmail" type="email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input class="form-input" id="loginPassword" type="password" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()" id="loginBtn">Entrar</button>
+    <div class="auth-link">
+      Não tem conta? <a onclick="goToRegister()">Criar conta</a>
+    </div>
+    <div class="auth-link">
+      <a onclick="showScreen('screen-landing')">← Voltar ao início</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER SCREEN ===== -->
+<div class="screen" id="screen-register" style="flex-direction:column;align-items:center;justify-content:center;background:var(--gray-50);padding:20px">
+  <div class="auth-box">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+          <path d="M14 4C14 4 5 8 5 15a9 9 0 0018 0C23 8 14 4 14 4z" fill="white"/>
+        </svg>
+      </div>
+      <h2 class="auth-title">Criar conta</h2>
+      <p class="auth-subtitle">Preencha os dados para começar</p>
+      <div id="registerTypeBadge" class="type-badge responsible" style="margin-top:12px">
+        <span>👨‍👩‍👧</span> <span id="registerTypeText">Responsável</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nome *</label>
+        <input class="form-input" id="regName" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Idade</label>
+        <input class="form-input" id="regAge" type="number" placeholder="65">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail *</label>
+      <input class="form-input" id="regEmail" type="email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha *</label>
+      <input class="form-input" id="regPassword" type="password" placeholder="••••••••">
+    </div>
+    <div id="elderlyFields" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Condições de saúde</label>
+        <input class="form-input" id="regHealth" placeholder="Ex: Hipertensão, Diabetes">
+      </div>
+    </div>
+    <button class="btn btn-green" onclick="doRegister()">Criar conta gratuita</button>
+    <div class="auth-link">
+      Já tem conta? <a onclick="goToLogin(currentUserType)">Entrar</a>
+    </div>
+    <div class="auth-link">
+      <a onclick="showScreen('screen-landing')">← Voltar ao início</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP SCREEN (Responsible) ===== -->
+<div class="screen" id="screen-app" style="flex-direction:column">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <div class="app-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
+              <path d="M11 2C11 2 3 6 3 12a8 8 0 0016 0C19 6 11 2 11 2z" fill="white"/>
+              <path d="M8 11l2 2 4-4" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="sidebar-logo-text">Cuidar <span>Bem</span></div>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">👤</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebarUserName">Usuário</div>
+          <div class="sidebar-user-role">Responsável</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Principal</div>
+          <div class="nav-item active" onclick="showPage('dashboard')">
+            <span>📊</span> Dashboard
+          </div>
+          <div class="nav-item" onclick="showPage('routine')">
+            <span>📅</span> Rotina
+          </div>
+          <div class="nav-item" onclick="showPage('consults')">
+            <span>🏥</span> Consultas
+          </div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Gestão</div>
+          <div class="nav-item" onclick="showPage('family')">
+            <span>👨‍👩‍👧</span> Familiares
+          </div>
+          <div class="nav-item" onclick="showPage('health')">
+            <span>❤️</span> Dados de Saúde
+          </div>
+          <div class="nav-item" onclick="showPage('whatsapp')">
+            <span>📲</span> WhatsApp
+          </div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Sistema</div>
+          <div class="nav-item" onclick="showPage('settings')">
+            <span>⚙️</span> Configurações
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="theme-toggle">
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--gray-600)">
+            <span>🌙</span> Modo escuro
+          </div>
+          <div class="toggle-switch" id="themeToggle" onclick="toggleTheme()"></div>
+        </div>
+        <div class="sidebar-footer-item" onclick="doLogout()">
+          <span>🚪</span> Sair da conta
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <div class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+          <div class="topbar-subtitle" id="topbarSubtitle">Visão geral do cuidado</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="notif-btn" onclick="toggleNotifPanel()">
+            🔔
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+          <button class="hamburger" onclick="openSidebar()">☰</button>
+        </div>
+      </div>
+
+      <div class="page-content">
+
+        <!-- DASHBOARD PAGE -->
+        <div class="page active" id="page-dashboard">
+          <div class="dashboard-welcome">
+            <h2>Olá, <span id="dashWelcomeName">Responsável</span>! 👋</h2>
+            <p id="dashDate">Hoje é segunda-feira, 19 de março de 2026</p>
+          </div>
+
+          <!-- Elderly profile card -->
+          <div class="elderly-profile-card animate-fade">
+            <div class="elderly-avatar-lg">👴</div>
+            <div class="elderly-info">
+              <h3>José Antônio Silva <span class="status-badge active"><span class="status-dot"></span>Ativo</span></h3>
+              <p>82 anos · Hipertensão, Diabetes Tipo 2</p>
+              <div class="elderly-tags">
+                <span class="elderly-tag">💊 5 medicamentos</span>
+                <span class="elderly-tag">🏥 Consulta em 3 dias</span>
+                <span class="elderly-tag">✅ 3/5 tarefas hoje</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid stagger">
+            <div class="stat-card animate-fade">
+              <div class="stat-icon blue">📅</div>
+              <div>
+                <div class="stat-value" id="statTasks">0</div>
+                <div class="stat-label">Tarefas hoje</div>
+              </div>
+            </div>
+            <div class="stat-card animate-fade">
+              <div class="stat-icon green">✅</div>
+              <div>
+                <div class="stat-value" id="statDone">0</div>
+                <div class="stat-label">Concluídas</div>
+              </div>
+            </div>
+            <div class="stat-card animate-fade">
+              <div class="stat-icon orange">💊</div>
+              <div>
+                <div class="stat-value" id="statMeds">0</div>
+                <div class="stat-label">Medicamentos</div>
+              </div>
+            </div>
+            <div class="stat-card animate-fade">
+              <div class="stat-icon red">🏥</div>
+              <div>
+                <div class="stat-value" id="statConsults">0</div>
+                <div class="stat-label">Consultas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Tasks today -->
+            <div class="card animate-fade">
+              <div class="card-header">
+                <div class="card-title">📅 Tarefas de Hoje</div>
+                <button class="inline-btn" onclick="showPage('routine')">Ver todas</button>
+              </div>
+              <div class="card-body" id="dashTaskList"></div>
+            </div>
+            <!-- Activity log -->
+            <div class="card animate-fade" style="animation-delay:0.1s">
+              <div class="card-header">
+                <div class="card-title">🕐 Atividades Recentes</div>
+              </div>
+              <div class="card-body" id="dashActivity"></div>
+            </div>
+          </div>
+
+          <!-- Medications -->
+          <div class="card animate-fade" style="animation-delay:0.15s">
+            <div class="card-header">
+              <div class="card-title">💊 Medicamentos do Dia</div>
+              <div style="font-size:0.8rem;color:var(--gray-500)" id="dashMedCount"></div>
+            </div>
+            <div class="card-body" id="dashMedList"></div>
+          </div>
+
+          <!-- Progress -->
+          <div class="card animate-fade" style="animation-delay:0.2s">
+            <div class="card-header">
+              <div class="card-title">📈 Progresso da Semana</div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:0.85rem;color:var(--gray-600)">Tarefas concluídas</span>
+                <span style="font-size:0.85rem;font-weight:700;color:var(--blue)" id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill blue" id="progressBar" style="width:0%"></div>
+              </div>
+              <div class="chart-placeholder mt-4">
+                <div class="chart-bars" id="weekChart"></div>
+                <div style="font-size:0.75rem;color:var(--gray-400)">Últimos 7 dias</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUTINE PAGE -->
+        <div class="page" id="page-routine">
+          <div class="routine-header">
+            <div class="day-nav">
+              <button class="day-btn" onclick="changeDay(-1)">◀</button>
+              <div class="day-display" id="routineDayDisplay">Hoje</div>
+              <button class="day-btn" onclick="changeDay(1)">▶</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modalTask')">+ Nova Tarefa</button>
+          </div>
+
+          <!-- Categories filter -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+            <button class="pill blue" onclick="filterTasks('all')" id="filterAll" style="cursor:pointer">Todas</button>
+            <button class="pill" style="background:var(--gray-100);color:var(--gray-600);cursor:pointer" onclick="filterTasks('med')" id="filterMed">💊 Medicamentos</button>
+            <button class="pill" style="background:var(--gray-100);color:var(--gray-600);cursor:pointer" onclick="filterTasks('health')" id="filterHealth">❤️ Saúde</button>
+            <button class="pill" style="background:var(--gray-100);color:var(--gray-600);cursor:pointer" onclick="filterTasks('hygiene')" id="filterHygiene">🚿 Higiene</button>
+            <button class="pill" style="background:var(--gray-100);color:var(--gray-600);cursor:pointer" onclick="filterTasks('other')" id="filterOther">📌 Outro</button>
+          </div>
+
+          <div id="routineTaskList"></div>
+        </div>
+
+        <!-- CONSULTS PAGE -->
+        <div class="page" id="page-consults">
+          <div class="section-header">
+            <div>
+              <div class="section-title">🏥 Consultas Agendadas</div>
+              <div class="section-subtitle">Gerencie os agendamentos médicos</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modalConsult')">+ Novo Agendamento</button>
+          </div>
+          <div id="consultList"></div>
+        </div>
+
+        <!-- FAMILY PAGE -->
+        <div class="page" id="page-family">
+          <div class="section-header">
+            <div>
+              <div class="section-title">👨‍👩‍👧 Familiares e Responsáveis</div>
+              <div class="section-subtitle">Gerencie os contatos que recebem notificações</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modalFamily')">+ Adicionar</button>
+          </div>
+          <div id="familyList"></div>
+        </div>
+
+        <!-- HEALTH PAGE -->
+        <div class="page" id="page-health">
+          <div class="section-title" style="margin-bottom:20px">❤️ Dados de Saúde</div>
+          <div class="health-grid stagger">
+            <div class="health-metric animate-fade">
+              <div class="health-metric-icon">❤️</div>
+              <div class="health-metric-value">120/80</div>
+              <div class="health-metric-label">Pressão Arterial</div>
+            </div>
+            <div class="health-metric animate-fade">
+              <div class="health-metric-icon">🩸</div>
+              <div class="health-metric-value">98 mg/dL</div>
+              <div class="health-metric-label">Glicemia</div>
+            </div>
+            <div class="health-metric animate-fade">
+              <div class="health-metric-icon">⚖️</div>
+              <div class="health-metric-value">72 kg</div>
+              <div class="health-metric-label">Peso</div>
+            </div>
+            <div class="health-metric animate-fade">
+              <div class="health-metric-icon">🌡️</div>
+              <div class="health-metric-value">36.5°C</div>
+              <div class="health-metric-label">Temperatura</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👤 Perfil do Idoso</div>
+              <button class="btn btn-outline btn-sm" onclick="editElderlyProfile()">✏️ Editar</button>
+            </div>
+            <div class="card-body">
+              <div id="elderlyProfileView"></div>
+            </div>
+          </div>
+
+          <div class="card mt-4" style="margin-top:16px">
+            <div class="card-header">
+              <div class="card-title">💊 Lista de Medicamentos</div>
+              <button class="btn btn-outline btn-sm" onclick="addMedFromHealth()">+ Adicionar</button>
+            </div>
+            <div class="card-body" id="healthMedList"></div>
+          </div>
+        </div>
+
+        <!-- WHATSAPP PAGE -->
+        <div class="page" id="page-whatsapp">
+          <div class="section-title" style="margin-bottom:8px">📲 Central de Comunicação</div>
+          <div class="section-subtitle" style="margin-bottom:24px">Envie mensagens e alertas via WhatsApp</div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🚀 Envio Rápido</div>
+              </div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:10px" id="quickMessages"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">✉️ Mensagem Personalizada</div>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Para</label>
+                  <select class="form-select" id="waQuickRecipient"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mensagem</label>
+                  <textarea class="form-input" id="waQuickMsg" rows="3" placeholder="Digite aqui..."></textarea>
+                </div>
+                <button class="btn wa-btn" style="width:100%" onclick="sendQuickWA()">
+                  📤 Enviar via WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-header">
+              <div class="card-title">📋 Histórico de Envios</div>
+            </div>
+            <div class="card-body" id="waHistory"></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS PAGE -->
+        <div class="page" id="page-settings">
+          <div class="section-title" style="margin-bottom:24px">⚙️ Configurações</div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">Conta</div>
+            <div class="settings-item">
+              <div class="settings-item-icon" style="background:var(--blue-subtle)">👤</div>
+              <div class="settings-item-info">
+                <div class="settings-item-title">Perfil</div>
+                <div class="settings-item-desc" id="settingsProfileDesc">Gerenciar dados da conta</div>
+              </div>
+              <button class="btn btn-outline btn-sm">Editar</button>
+            </div>
+            <div class="settings-item">
+              <div class="settings-item-icon" style="background:var(--orange-subtle)">🔔</div>
+              <div class="settings-item-info">
+                <div class="settings-item-title">Notificações</div>
+                <div class="settings-item-desc">Alertas e lembretes automáticos</div>
+              </div>
+              <div class="toggle-switch on"></div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">Aparência</div>
+            <div class="settings-item">
+              <div class="settings-item-icon" style="background:var(--gray-100)">🌙</div>
+              <div class="settings-item-info">
+                <div class="settings-item-title">Modo Escuro</div>
+                <div class="settings-item-desc">Tema de baixo consumo para uso noturno</div>
+              </div>
+              <div class="toggle-switch" id="themeToggle2" onclick="toggleTheme()"></div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">Dados</div>
+            <div class="settings-item">
+              <div class="settings-item-icon" style="background:var(--red-subtle)">🗑️</div>
+              <div class="settings-item-info">
+                <div class="settings-item-title">Limpar Dados de Demo</div>
+                <div class="settings-item-desc">Remove todos os dados de exemplo</div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="clearAllData()">Limpar</button>
+            </div>
+          </div>
+
+          <div style="text-align:center;padding:32px;color:var(--gray-400);font-size:0.85rem">
+            <div style="font-size:2rem;margin-bottom:8px">💙</div>
+            Cuidar Bem v1.0 · Desenvolvido por Pedro Nascimento<br>
+            <span style="font-size:0.75rem">Feito com amor para quem cuida de quem ama</span>
+          </div>
+        </div>
+
+      </div><!-- /page-content -->
+    </div><!-- /main-content -->
+  </div><!-- /app-wrapper -->
+  <div class="app-footer">
+    💙 Cuidar Bem — Desenvolvido por <strong>Pedro Nascimento</strong> · Todos os direitos reservados
+  </div>
+</div>
+
+<!-- ===== ELDERLY SCREEN ===== -->
+<div class="screen" id="screen-elderly">
+  <div class="elderly-app">
+    <div class="elderly-header">
+      <div class="elderly-logo animate-heartbeat">
+        <svg width="36" height="36" fill="none" viewBox="0 0 36 36">
+          <path d="M18 6C18 6 6 12 6 21a12 12 0 0024 0C30 12 18 6 18 6z" fill="white"/>
+          <path d="M14 20l3 3 6-6" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="elderly-greeting">Olá, <span id="elderlyName">José</span>!</div>
+      <div class="elderly-time" id="elderlyTime">--:--</div>
+      <div class="elderly-date" id="elderlyDate">Carregando...</div>
+    </div>
+
+    <!-- SOS Button -->
+    <button class="sos-btn" onclick="triggerSOS()">
+      <div class="sos-pulse"></div>
+      <div class="sos-icon">🆘</div>
+      <div class="sos-text">PEDIR SOCORRO</div>
+    </button>
+
+    <div style="width:100%;margin-bottom:24px">
+      <div style="font-size:1.1rem;font-weight:700;color:var(--gray-700);margin-bottom:16px;text-align:center">📋 Suas Tarefas de Hoje</div>
+      <div class="elderly-tasks-section" id="elderlyTaskList"></div>
+    </div>
+
+    <div class="elderly-logout" onclick="doLogout()">
+      🚪 Sair
+    </div>
+  </div>
+  <div class="elderly-footer">
+    💙 Cuidar Bem — Desenvolvido por <strong>Pedro Nascimento</strong>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+const SUPABASE_URL = 'https://pbwdvbzhxtprfhzzvfaf.supabase.co'; // SUBSTITUIR COM SUA URL
+const SUPABASE_ANON_KEY = 'sb_publishable_BE31gBGG_ixW69a8MuuRSw_bIZhPjbH'; // SUBSTITUIR COM SUA CHAVE
+
+let supabaseClient;
+
+function initSupabase() {
+  if (window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+}
+
+// Inicializar quando página carregar
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => initSupabase(), 100);
+  });
+} else {
+  setTimeout(() => initSupabase(), 100);
+}
+// ===== APP STATE =====
+let state = {
+  currentUser: null,
+  userType: 'responsible', // 'responsible' | 'elderly'
+  tasks: [],
+  family: [],
+  consults: [],
+  waHistory: [],
+  notifications: [],
+  activity: [],
+  elderlyProfile: {
+    name: 'José Antônio Silva',
+    age: 82,
+    conditions: 'Hipertensão, Diabetes Tipo 2',
+    medications: 'Losartana 50mg, Metformina 850mg, AAS 100mg, Sinvastatina 40mg, Omeprazol 20mg',
+    bloodType: 'A+',
+    allergies: 'Penicilina',
+    doctor: 'Dr. Carlos Mendes',
+    phone: '+55 31 98888-0000'
+  },
+  currentFilter: 'all',
+  dayOffset: 0,
+  darkMode: false,
+  notifOpen: false,
+  editingTaskId: null
+};
+
+// ===== STORAGE =====
+function saveState() {
+  try { localStorage.setItem('cuidarbem_state', JSON.stringify(state)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem('cuidarbem_state');
+    if (s) { const parsed = JSON.parse(s); state = { ...state, ...parsed }; }
+  } catch(e) {}
+}
+
+// ===== SCREENS =====
+let currentUserType = 'responsible';
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goToLogin(type) {
+  currentUserType = type;
+  const badge = document.getElementById('loginTypeBadge');
+  const text = document.getElementById('loginTypeText');
+  if (type === 'responsible') {
+    badge.className = 'type-badge responsible';
+    badge.querySelector('span:first-child').textContent = '👨‍👩‍👧';
+    text.textContent = 'Responsável';
+  } else {
+    badge.className = 'type-badge elderly';
+    badge.querySelector('span:first-child').textContent = '👴';
+    text.textContent = 'Idoso';
+  }
+  showScreen('screen-login');
+}
+
+function goToRegister() {
+  const regBadge = document.getElementById('registerTypeBadge');
+  const regText = document.getElementById('registerTypeText');
+  if (currentUserType === 'responsible') {
+    regBadge.className = 'type-badge responsible';
+    regBadge.querySelector('span:first-child').textContent = '👨‍👩‍👧';
+    regText.textContent = 'Responsável';
+    document.getElementById('elderlyFields').style.display = 'none';
+  } else {
+    regBadge.className = 'type-badge elderly';
+    regBadge.querySelector('span:first-child').textContent = '👴';
+    regText.textContent = 'Idoso';
+    document.getElementById('elderlyFields').style.display = 'block';
+  }
+  showScreen('screen-register');
+}
+
+// ===== AUTH =====
+let users = [];
+function loadUsers() {
+  try { users = JSON.parse(localStorage.getItem('cuidarbem_users') || '[]'); } catch(e) { users = []; }
+}
+function saveUsers() {
+  localStorage.setItem('cuidarbem_users', JSON.stringify(users));
+}
+
+  async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+
+  if (!email || !pass) {
+    showToast('Preencha e-mail e senha', 'error');
+    return;
+  }
+
+  // Demo accounts - sempre funcionam
+  if (email === 'demo@responsavel.com' && pass === '123456') {
+    loginAs({ name: 'Ana Paula', email, type: 'responsible' });
+    return;
+  }
+  if (email === 'demo@idoso.com' && pass === '123456') {
+    loginAs({ name: 'José Antônio', email, type: 'elderly' });
+    return;
+  }
+
+  // Tentar login com Supabase (se configurado)
+  if (!supabaseClient) {
+    showToast('Banco de dados não configurado. Use contas demo.', 'warning');
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password: pass,
+    });
+
+    if (error) {
+      showToast('E-mail ou senha incorretos', 'error');
+      return;
+    }
+
+    loginAs({ 
+      name: email.split('@')[0], 
+      email, 
+      type: currentUserType 
+    });
+  } catch (err) {
+    showToast('Erro: ' + err.message, 'error');
+  }
+}
+
+function loginAs(user) {
+  state.currentUser = user;
+  state.userType = user.type || currentUserType;
+  saveState();
+
+  if (state.userType === 'elderly') {
+    showElderlyScreen(user);
+  } else {
+    showAppScreen(user);
+  }
+}
+
+async function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPassword').value;
+  const age = document.getElementById('regAge').value;
+
+  if (!name || !email || !pass) {
+    showToast('Preencha os campos obrigatórios', 'error');
+    return;
+  }
+
+  // Se Supabase não configurado, usar demo
+  if (!supabaseClient) {
+    const user = { name, email, password: pass, age: age||'', type: currentUserType };
+    users.push(user);
+    saveUsers();
+    showToast('Conta criada! 🎉', 'success');
+    loginAs(user);
+    return;
+  }
+
+  try {
+    // Criar account no Supabase Auth
+    const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+      email,
+      password: pass,
+    });
+
+    if (authError) {
+      showToast('Erro: ' + authError.message, 'error');
+      return;
+    }
+
+    // Criar registro na tabela users
+    const { error: dbError } = await supabaseClient
+      .from('users')
+      .insert({
+        id: authData.user.id,
+        email,
+        full_name: name,
+        user_type: currentUserType,
+        age: age ? parseInt(age) : null,
+      });
+
+    if (dbError) {
+      showToast('Erro: ' + dbError.message, 'error');
+      return;
+    }
+
+    // Para idoso, criar perfil
+    if (currentUserType === 'elderly') {
+      await supabaseClient.from('elderly_profiles').insert({
+        user_id: authData.user.id,
+      });
+    }
+
+    showToast('Conta criada! 🎉 Faça login agora.', 'success');
+    goToLogin(currentUserType);
+
+  } catch (err) {
+    showToast('Erro: ' + err.message, 'error');
+  }
+}
+
+async function doLogout() {
+  if (supabaseClient) {
+    try {
+      await supabaseClient.auth.signOut();
+    } catch(err) {
+      console.error('Erro logout:', err);
+    }
+  }
+  state.currentUser = null;
+  saveState();
+  showScreen('screen-landing');
+  showToast('Até logo! 👋');
+}
+
+// ===== APP SCREEN =====
+function showAppScreen(user) {
+  document.getElementById('sidebarUserName').textContent = user.name;
+  document.getElementById('dashWelcomeName').textContent = user.name.split(' ')[0];
+  document.getElementById('settingsProfileDesc').textContent = user.email;
+
+  // Date
+  const now = new Date();
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  document.getElementById('dashDate').textContent = 'Hoje é ' + now.toLocaleDateString('pt-BR', opts);
+
+  if (state.darkMode) document.body.classList.add('dark');
+  showScreen('screen-app');
+  initDemoData();
+  showPage('dashboard');
+  startNotifTimer();
+}
+
+// ===== ELDERLY SCREEN =====
+function showElderlyScreen(user) {
+  document.getElementById('elderlyName').textContent = user.name.split(' ')[0];
+  updateElderlyTime();
+  setInterval(updateElderlyTime, 1000);
+  if (state.darkMode) document.body.classList.add('dark');
+  showScreen('screen-elderly');
+  renderElderlyTasks();
+}
+
+function updateElderlyTime() {
+  const now = new Date();
+  document.getElementById('elderlyTime').textContent =
+    now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('elderlyDate').textContent =
+    now.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
+}
+
+function renderElderlyTasks() {
+  const container = document.getElementById('elderlyTaskList');
+  const tasks = state.tasks.filter(t => !t.done).slice(0, 4);
+  if (!tasks.length) {
+    container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--gray-400)">
+      <div style="font-size:2rem;margin-bottom:8px">✅</div>
+      <div style="font-size:1rem">Sem tarefas pendentes!</div>
+    </div>`;
+    return;
+  }
+  container.innerHTML = tasks.map(t => `
+    <div class="elderly-task-card">
+      <div class="elderly-task-icon" style="background:${getCategoryColor(t.category).bg}">
+        ${getCategoryEmoji(t.category)}
+      </div>
+      <div>
+        <div class="elderly-task-name">${t.name}</div>
+        <div class="elderly-task-time">⏰ ${t.time || 'Sem horário'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== PAGES =====
+let currentPage = 'dashboard';
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.toLowerCase().includes(getPageLabel(page).toLowerCase())) {
+      n.classList.add('active');
+    }
+  });
+
+  const titles = {
+    dashboard: ['Dashboard', 'Visão geral do cuidado'],
+    routine: ['Rotina Diária', 'Tarefas e atividades'],
+    consults: ['Consultas', 'Agendamentos médicos'],
+    family: ['Familiares', 'Responsáveis cadastrados'],
+    health: ['Dados de Saúde', 'Informações médicas'],
+    whatsapp: ['WhatsApp', 'Comunicação com familiares'],
+    settings: ['Configurações', 'Preferências do sistema']
+  };
+
+  document.getElementById('topbarTitle').textContent = titles[page]?.[0] || '';
+  document.getElementById('topbarSubtitle').textContent = titles[page]?.[1] || '';
+  currentPage = page;
+  closeSidebar();
+
+  // Render page-specific content
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'routine') renderRoutine();
+  if (page === 'consults') renderConsults();
+  if (page === 'family') renderFamily();
+  if (page === 'health') renderHealth();
+  if (page === 'whatsapp') renderWhatsApp();
+}
+
+function getPageLabel(page) {
+  const map = { dashboard:'Dashboard', routine:'Rotina', consults:'Consultas', family:'Familiares', health:'Saúde', whatsapp:'WhatsApp', settings:'Configurações' };
+  return map[page] || '';
+}
+
+// ===== DEMO DATA =====
+function initDemoData() {
+  if (state.tasks.length === 0) {
+    state.tasks = [
+      { id:1, name:'Tomar Losartana 50mg', time:'07:00', category:'med', desc:'Com meio copo d\'água', done:true, reminder:20 },
+      { id:2, name:'Tomar café da manhã', time:'08:00', category:'activity', desc:'Frutas e vitamina', done:true, reminder:0 },
+      { id:3, name:'Aferir pressão arterial', time:'09:00', category:'health', desc:'Registrar no caderno', done:false, reminder:10 },
+      { id:4, name:'Tomar banho', time:'10:00', category:'hygiene', desc:'Água morna', done:false, reminder:0 },
+      { id:5, name:'Tomar Metformina 850mg', time:'12:00', category:'med', desc:'Após o almoço', done:false, reminder:20 },
+      { id:6, name:'Caminhada leve', time:'16:00', category:'activity', desc:'15 minutos ao redor do quarteirão', done:false, reminder:30 },
+      { id:7, name:'Tomar Sinvastatina 40mg', time:'22:00', category:'med', desc:'Com copo cheio de água', done:false, reminder:20 },
+    ];
+  }
+  if (state.family.length === 0) {
+    state.family = [
+      { id:1, name:'Ana Paula Silva', phone:'+55 31 98807-7126', rel:'Filha', emoji:'👩' },
+      { id:2, name:'Roberto Silva', phone:'+55 31 99999-1111', rel:'Filho', emoji:'👨' },
+      { id:3, name:'Maria Clara', phone:'+55 31 98888-2222', rel:'Esposa', emoji:'👵' },
+    ];
+  }
+  if (state.consults.length === 0) {
+    state.consults = [
+      { id:1, doctor:'Dr. Carlos Mendes', specialty:'Cardiologia', date:'2026-03-22', time:'09:30', local:'Hospital Santa Casa, sala 203' },
+      { id:2, doctor:'Dra. Fernanda Rocha', specialty:'Endocrinologia', date:'2026-04-05', time:'14:00', local:'Clínica VidaSaúde' },
+      { id:3, doctor:'Dr. Marcos Oliveira', specialty:'Neurologia', date:'2026-04-18', time:'10:00', local:'Hospital Beneficência' },
+    ];
+  }
+  if (state.activity.length === 0) {
+    state.activity = [
+      { text:'Losartana 50mg marcada como tomada ✅', time:'há 2 horas', color:'green' },
+      { text:'Café da manhã concluído ✅', time:'há 3 horas', color:'green' },
+      { text:'Lembrete enviado: Aferir pressão em 20 min 🔔', time:'há 40 min', color:'blue' },
+      { text:'Mensagem WhatsApp enviada para Ana Paula 📲', time:'há 1 hora', color:'blue' },
+    ];
+  }
+  if (state.notifications.length === 0) {
+    state.notifications = [
+      { text:'Aferir pressão em 20 minutos', sub:'Tarefa agendada para 09:00', time:'Agora', type:'unread', icon:'⏰' },
+      { text:'Tomar Metformina em 1 hora', sub:'Lembrete de medicamento', time:'11:00', type:'unread', icon:'💊' },
+      { text:'Consulta amanhã: Dr. Carlos Mendes', sub:'Cardiologia às 09:30', time:'Ontem', type:'', icon:'🏥' },
+    ];
+  }
+  if (state.waHistory.length === 0) {
+    state.waHistory = [
+      { to:'Ana Paula Silva', msg:'Hora de tomar o remédio! 💊 José, está na hora da Losartana.', time:'07:05', status:'Entregue ✓✓' },
+      { to:'Maria Clara', msg:'Lembrete: Consulta com Dr. Carlos amanhã às 09:30 🏥', time:'ontem', status:'Entregue ✓✓' },
+    ];
+  }
+  saveState();
+}
+
+// ===== DASHBOARD RENDER =====
+function renderDashboard() {
+  const today = state.tasks;
+  const done = today.filter(t => t.done).length;
+  const meds = today.filter(t => t.category === 'med').length;
+  document.getElementById('statTasks').textContent = today.length;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statMeds').textContent = meds;
+  document.getElementById('statConsults').textContent = state.consults.length;
+
+  const pct = today.length ? Math.round(done/today.length*100) : 0;
+  document.getElementById('progressPercent').textContent = pct + '%';
+  setTimeout(() => { document.getElementById('progressBar').style.width = pct + '%'; }, 100);
+
+  // Task list
+  const taskContainer = document.getElementById('dashTaskList');
+  const upcoming = today.filter(t => !t.done).slice(0,4);
+  taskContainer.innerHTML = upcoming.length ? upcoming.map(t => `
+    <div class="task-item">
+      <div class="task-check ${t.done?'done':''}" onclick="toggleTask(${t.id})">${t.done?'✓':''}</div>
+      <div class="task-text ${t.done?'done':''}">${t.name}</div>
+      <div class="task-time">${t.time}</div>
+      <span class="task-category ${t.category}">${getCategoryLabel(t.category)}</span>
+    </div>
+  `).join('') : `<div style="text-align:center;padding:20px;color:var(--gray-400)">✅ Todas as tarefas concluídas!</div>`;
+
+  // Activity
+  document.getElementById('dashActivity').innerHTML = state.activity.slice(0,5).map(a => `
+    <div class="activity-item">
+      <div class="activity-dot ${a.color}"></div>
+      <div>
+        <div class="activity-text">${a.text}</div>
+        <div class="activity-time">${a.time}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Meds
+  const medList = today.filter(t => t.category === 'med');
+  document.getElementById('dashMedCount').textContent = `${medList.filter(m=>m.done).length}/${medList.length} tomados`;
+  document.getElementById('dashMedList').innerHTML = medList.map(m => `
+    <div class="med-item">
+      <div class="med-icon">💊</div>
+      <div>
+        <div class="med-name">${m.name}</div>
+        <div class="med-dose">${m.desc || ''}</div>
+      </div>
+      <div class="med-time">${m.time}</div>
+      ${m.done ? '<span class="pill green">✓ Tomado</span>' : ''}
+    </div>
+  `).join('');
+
+  // Week chart
+  const bars = [65,80,45,90,70,55,pct];
+  const days = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  document.getElementById('weekChart').innerHTML = bars.map((h,i) => `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+      <div class="chart-bar ${i===6?'green':'blue'}" style="height:${h}%"></div>
+      <div style="font-size:0.65rem;color:var(--gray-400)">${days[i]}</div>
+    </div>
+  `).join('');
+}
+
+// ===== ROUTINE RENDER =====
+let routineDayOffset = 0;
+function changeDay(dir) {
+  routineDayOffset += dir;
+  renderRoutine();
+}
+
+function renderRoutine() {
+  const days = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const now = new Date();
+  const d = new Date(now);
+  d.setDate(d.getDate() + routineDayOffset);
+  const dayStr = routineDayOffset === 0 ? 'Hoje' : routineDayOffset === 1 ? 'Amanhã' : routineDayOffset === -1 ? 'Ontem' : days[d.getDay()] + ', ' + d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+  document.getElementById('routineDayDisplay').textContent = dayStr;
+
+  const filter = state.currentFilter;
+  let tasks = state.tasks;
+  if (filter !== 'all') tasks = tasks.filter(t => t.category === filter);
+  tasks = tasks.sort((a,b) => a.time.localeCompare(b.time));
+
+  const container = document.getElementById('routineTaskList');
+  if (!tasks.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">Nenhuma tarefa encontrada</div><div class="empty-state-sub">Clique em "+ Nova Tarefa" para adicionar</div></div>`;
+    return;
+  }
+  container.innerHTML = tasks.map(t => `
+    <div class="task-full-item ${t.done?'done-task':''}">
+      <div class="task-full-check ${t.done?'done':''}" onclick="toggleTask(${t.id})">${t.done?'✓':''}</div>
+      <div class="task-full-icon" style="background:${getCategoryColor(t.category).bg}">${getCategoryEmoji(t.category)}</div>
+      <div class="task-full-info">
+        <div class="task-full-name" style="${t.done?'text-decoration:line-through;color:var(--gray-400)':''}">${t.name}</div>
+        <div class="task-full-desc">${t.desc || ''} ${t.time ? '· ⏰ ' + t.time : ''}</div>
+      </div>
+      <span class="pill ${t.done?'green':'gray'}">${t.done?'✅ Feito':'⏳ Pendente'}</span>
+      <div class="task-full-actions">
+        <button class="btn btn-icon" onclick="editTask(${t.id})" title="Editar">✏️</button>
+        <button class="btn btn-icon btn-danger" onclick="deleteTask(${t.id})" title="Excluir">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterTasks(cat) {
+  state.currentFilter = cat;
+  document.querySelectorAll('[id^=filter]').forEach(b => {
+    b.className = 'pill';
+    b.style.background = 'var(--gray-100)';
+    b.style.color = 'var(--gray-600)';
+    b.style.cursor = 'pointer';
+  });
+  const active = document.getElementById('filter' + cat.charAt(0).toUpperCase() + cat.slice(1));
+  if (active) { active.className = 'pill blue'; active.style.background=''; active.style.color=''; }
+  renderRoutine();
+}
+
+function toggleTask(id) {
+  const t = state.tasks.find(t => t.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  if (t.done) {
+    state.activity.unshift({ text: `${t.name} marcada como concluída ✅`, time: 'agora', color:'green' });
+    showToast(`✅ "${t.name}" concluída!`, 'success');
+    playSound();
+  }
+  saveState();
+  if (currentPage === 'dashboard') renderDashboard();
+  if (currentPage === 'routine') renderRoutine();
+  if (currentPage === 'elderly') renderElderlyTasks();
+}
+
+// ===== TASKS CRUD =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  state.editingTaskId = null;
+}
+
+function saveTask() {
+  const name = document.getElementById('taskName').value.trim();
+  const time = document.getElementById('taskTime').value;
+  const cat = document.getElementById('taskCategory').value;
+  const desc = document.getElementById('taskDesc').value.trim();
+  const reminder = document.getElementById('taskReminder').value;
+
+  if (!name) { showToast('Informe o nome da tarefa', 'error'); return; }
+
+  if (state.editingTaskId) {
+    const t = state.tasks.find(t => t.id === state.editingTaskId);
+    if (t) { t.name=name; t.time=time; t.category=cat; t.desc=desc; t.reminder=reminder; }
+    showToast('Tarefa atualizada! ✏️', 'success');
+  } else {
+    state.tasks.push({ id: Date.now(), name, time, category:cat, desc, done:false, reminder });
+    state.activity.unshift({ text:`Tarefa "${name}" criada 📝`, time:'agora', color:'blue' });
+    showToast('Tarefa criada! ✅', 'success');
+  }
+
+  saveState();
+  closeModal('modalTask');
+  clearTaskForm();
+  if (currentPage === 'routine') renderRoutine();
+  if (currentPage === 'dashboard') renderDashboard();
+}
+
+function editTask(id) {
+  const t = state.tasks.find(t => t.id === id);
+  if (!t) return;
+  state.editingTaskId = id;
+  document.getElementById('taskName').value = t.name;
+  document.getElementById('taskTime').value = t.time;
+  document.getElementById('taskCategory').value = t.category;
+  document.getElementById('taskDesc').value = t.desc || '';
+  document.getElementById('taskReminder').value = t.reminder || 0;
+  document.getElementById('modalTaskTitle').textContent = 'Editar Tarefa';
+  openModal('modalTask');
+}
+
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(t => t.id !== id);
+  saveState();
+  showToast('Tarefa removida 🗑️', 'warning');
+  renderRoutine();
+  renderDashboard();
+}
+
+function clearTaskForm() {
+  ['taskName','taskTime','taskDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('taskCategory').value = 'med';
+  document.getElementById('taskReminder').value = '20';
+  document.getElementById('modalTaskTitle').textContent = 'Nova Tarefa';
+}
+
+// ===== FAMILY CRUD =====
+function renderFamily() {
+  const container = document.getElementById('familyList');
+  if (!state.family.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">👨‍👩‍👧</div><div class="empty-state-text">Nenhum familiar cadastrado</div><div class="empty-state-sub">Adicione responsáveis para receber alertas</div></div>`;
+    return;
+  }
+  container.innerHTML = state.family.map(f => `
+    <div class="family-card">
+      <div class="family-avatar">${f.emoji||'👤'}</div>
+      <div>
+        <div class="family-name">${f.name}</div>
+        <div class="family-rel"><span class="pill gray">${f.rel}</span></div>
+        <div class="family-phone">📱 ${f.phone}</div>
+      </div>
+      <div class="family-actions">
+        <button class="wa-btn btn-sm" onclick="sendWATo('${f.name}','${f.phone}')">📲 WhatsApp</button>
+        <button class="btn btn-icon btn-danger" onclick="deleteFamily(${f.id})">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveFamily() {
+  const name = document.getElementById('familyName').value.trim();
+  const phone = document.getElementById('familyPhone').value.trim();
+  const rel = document.getElementById('familyRel').value;
+  if (!name || !phone) { showToast('Preencha nome e telefone', 'error'); return; }
+  const emojis = { 'Filho(a)':'👩','Esposo(a)':'👵','Neto(a)':'🧒','Cuidador(a)':'👨‍⚕️','Amigo(a)':'😊','Outro':'👤' };
+  state.family.push({ id: Date.now(), name, phone, rel, emoji: emojis[rel]||'👤' });
+  saveState();
+  closeModal('modalFamily');
+  document.getElementById('familyName').value='';
+  document.getElementById('familyPhone').value='';
+  renderFamily();
+  showToast(`${name} adicionado(a)! 👨‍👩‍👧`, 'success');
+  populateWARecipients();
+}
+
+function deleteFamily(id) {
+  state.family = state.family.filter(f => f.id !== id);
+  saveState();
+  renderFamily();
+  showToast('Familiar removido', 'warning');
+}
+
+// ===== CONSULTS CRUD =====
+function renderConsults() {
+  const container = document.getElementById('consultList');
+  if (!state.consults.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🏥</div><div class="empty-state-text">Nenhuma consulta agendada</div></div>`;
+    return;
+  }
+  container.innerHTML = state.consults.map(c => {
+    const d = new Date(c.date + 'T00:00:00');
+    const day = d.getDate().toString().padStart(2,'0');
+    const month = d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+    return `
+    <div class="consult-card">
+      <div class="consult-date-badge">
+        <div class="consult-date-day">${day}</div>
+        <div class="consult-date-month">${month}</div>
+      </div>
+      <div class="consult-info">
+        <div class="consult-doctor">${c.doctor}</div>
+        <div class="consult-specialty">${c.specialty}</div>
+        <div class="consult-loc">📍 ${c.local}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="consult-time">⏰ ${c.time}</div>
+        <div style="display:flex;gap:6px">
+          <button class="wa-btn" style="font-size:0.78rem;padding:6px 12px" onclick="sendConsultReminder(${c.id})">📲 Lembrar</button>
+          <button class="btn btn-icon btn-danger" onclick="deleteConsult(${c.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveConsult() {
+  const doctor = document.getElementById('consultDoctor').value.trim();
+  const spec = document.getElementById('consultSpec').value.trim();
+  const date = document.getElementById('consultDate').value;
+  const time = document.getElementById('consultTime').value;
+  const local = document.getElementById('consultLocal').value.trim();
+  if (!doctor || !date || !time) { showToast('Preencha os campos obrigatórios', 'error'); return; }
+  state.consults.push({ id:Date.now(), doctor, specialty:spec, date, time, local });
+  saveState();
+  closeModal('modalConsult');
+  renderConsults();
+  showToast('Consulta agendada! 🏥', 'success');
+}
+
+function deleteConsult(id) {
+  state.consults = state.consults.filter(c => c.id !== id);
+  saveState();
+  renderConsults();
+  showToast('Consulta removida', 'warning');
+}
+
+function sendConsultReminder(id) {
+  const c = state.consults.find(c => c.id === id);
+  if (!c) return;
+  const msg = `🏥 Lembrete de Consulta!\n*${c.doctor}* - ${c.specialty}\n📅 Data: ${new Date(c.date+'T00:00:00').toLocaleDateString('pt-BR')}\n⏰ Horário: ${c.time}\n📍 Local: ${c.local}`;
+  openWAModal(msg);
+}
+
+// ===== HEALTH =====
+function renderHealth() {
+  const p = state.elderlyProfile;
+  document.getElementById('elderlyProfileView').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      ${[['Nome',p.name],['Idade',p.age+' anos'],['Tipo Sanguíneo',p.bloodType],['Alergias',p.allergies],['Condições',p.conditions],['Médico Principal',p.doctor]].map(([k,v])=>`
+        <div>
+          <div style="font-size:0.75rem;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.05em">${k}</div>
+          <div style="font-size:0.9rem;font-weight:600;color:var(--gray-900);margin-top:2px">${v||'—'}</div>
+        </div>
+      `).join('')}
+    </div>`;
+
+  const meds = state.tasks.filter(t => t.category === 'med');
+  document.getElementById('healthMedList').innerHTML = meds.length ? meds.map(m => `
+    <div class="med-item">
+      <div class="med-icon">💊</div>
+      <div style="flex:1">
+        <div class="med-name">${m.name}</div>
+        <div class="med-dose">${m.desc||''}</div>
+      </div>
+      <div class="med-time">${m.time}</div>
+    </div>
+  `).join('') : '<div class="empty-state"><div class="empty-state-icon">💊</div><div class="empty-state-text">Nenhum medicamento cadastrado</div></div>';
+}
+
+function editElderlyProfile() { showToast('Funcionalidade disponível em breve', 'warning'); }
+function addMedFromHealth() { document.getElementById('taskCategory').value='med'; openModal('modalTask'); }
+
+// ===== WHATSAPP =====
+const WA_NUMBER = '5531988077126';
+function populateWARecipients() {
+  const opts = state.family.map(f => `<option value="${f.phone}">${f.name} (${f.rel})</option>`).join('');
+  ['waRecipient','waQuickRecipient'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = (opts || '<option>Nenhum familiar cadastrado</option>');
+  });
+}
+
+function renderWhatsApp() {
+  populateWARecipients();
+  const quickMsgs = [
+    { label:'💊 Hora do remédio', msg:'Olá! Está na hora de tomar o remédio. 💊 Não esqueça!' },
+    { label:'🏥 Lembrete de consulta', msg:'🏥 Lembrete: Consulta médica em breve. Fique pronto!' },
+    { label:'❤️ Verificar bem-estar', msg:'Oi! Tudo bem? Lembre de aferir a pressão hoje! ❤️' },
+    { label:'🍽️ Hora da refeição', msg:'Hora de se alimentar! 🍽️ Não pule as refeições.' },
+    { label:'🚨 Alerta urgente', msg:'⚠️ ATENÇÃO: Favor verificar o estado de saúde do idoso IMEDIATAMENTE!' },
+  ];
+  document.getElementById('quickMessages').innerHTML = quickMsgs.map(q => `
+    <button onclick="sendQuickMessage('${q.msg.replace(/'/g,"\\'")}')" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);cursor:pointer;font-size:0.88rem;font-weight:500;color:var(--gray-700);text-align:left;transition:var(--transition)" onmouseover="this.style.background='var(--green-subtle)';this.style.borderColor='var(--green)'" onmouseout="this.style.background='var(--gray-50)';this.style.borderColor='var(--gray-200)'">
+      <span>${q.label}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('waHistory').innerHTML = state.waHistory.length ? state.waHistory.map(h => `
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--gray-100)">
+      <span style="font-size:1.3rem">📲</span>
+      <div style="flex:1">
+        <div style="font-size:0.88rem;font-weight:600;color:var(--gray-900)">Para: ${h.to}</div>
+        <div style="font-size:0.82rem;color:var(--gray-500);margin-top:2px">${h.msg}</div>
+        <div style="font-size:0.75rem;color:var(--green-dark);margin-top:4px">${h.status} · ${h.time}</div>
+      </div>
+    </div>
+  `).join('') : '<div class="empty-state"><div class="empty-state-icon">📨</div><div class="empty-state-text">Nenhuma mensagem enviada</div></div>';
+}
+
+function openWAModal(msg) {
+  document.getElementById('waMessage').value = msg || '';
+  document.getElementById('waPreviewText').textContent = msg || '';
+  populateWARecipients();
+  openModal('modalWA');
+  document.getElementById('waMessage').addEventListener('input', () => {
+    document.getElementById('waPreviewText').textContent = document.getElementById('waMessage').value;
+  });
+}
+
+function sendWA() {
+  const phone = document.getElementById('waRecipient').value.replace(/\D/g,'');
+  const msg = encodeURIComponent(document.getElementById('waMessage').value);
+  if (!phone) { showToast('Selecione um destinatário', 'error'); return; }
+  const recipient = state.family.find(f => f.phone.replace(/\D/g,'') === phone);
+  logWAHistory(recipient?.name || phone, document.getElementById('waMessage').value);
+  window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  closeModal('modalWA');
+  showToast('Abrindo WhatsApp... 📲', 'success');
+}
+
+function sendWATo(name, phone) {
+  const msg = `Olá ${name.split(' ')[0]}! Esta é uma mensagem do sistema Cuidar Bem. 💙`;
+  document.getElementById('waMessage').value = msg;
+  document.getElementById('waPreviewText').textContent = msg;
+  populateWARecipients();
+  const sel = document.getElementById('waRecipient');
+  for (let o of sel.options) { if (o.text.includes(name.split(' ')[0])) { o.selected=true; break; } }
+  openModal('modalWA');
+}
+
+function sendQuickMessage(msg) {
+  document.getElementById('waQuickMsg').value = msg;
+}
+
+function sendQuickWA() {
+  const phone = document.getElementById('waQuickRecipient').value.replace(/\D/g,'');
+  const msg = encodeURIComponent(document.getElementById('waQuickMsg').value);
+  if (!phone) { showToast('Selecione um destinatário', 'error'); return; }
+  const recipient = state.family.find(f => f.phone.replace(/\D/g,'') === phone);
+  logWAHistory(recipient?.name || phone, document.getElementById('waQuickMsg').value);
+  window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  showToast('Mensagem enviada via WhatsApp 📲', 'success');
+}
+
+function logWAHistory(to, msg) {
+  const now = new Date();
+  state.waHistory.unshift({ to, msg, time: now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), status:'Enviado ✓' });
+  state.activity.unshift({ text:`Mensagem WhatsApp enviada para ${to} 📲`, time:'agora', color:'blue' });
+  saveState();
+}
+
+// ===== SOS =====
+function triggerSOS() { openModal('modalSOS'); }
+
+function confirmSOS() {
+  closeModal('modalSOS');
+  showToast('🚨 Pedido de socorro enviado para todos os responsáveis!', 'error');
+  playSound();
+
+  // Send to all family members and also to the fixed number
+  const allNumbers = [...state.family.map(f=>f.phone), '+55 31 98807-7126'];
+  const msg = encodeURIComponent('🚨 PEDIDO DE SOCORRO!\n\nJosé Antônio PRECISA DE AJUDA URGENTE!\nPor favor entre em contato ou vá até ele IMEDIATAMENTE!\n\nMensagem enviada pelo sistema Cuidar Bem 💙');
+
+  // Open first contact
+  const firstPhone = (state.family[0]?.phone || '5531988077126').replace(/\D/g,'');
+  window.open(`https://wa.me/${firstPhone}?text=${msg}`, '_blank');
+
+  state.activity.unshift({ text:'🚨 PEDIDO DE SOCORRO enviado via WhatsApp', time:'agora', color:'orange' });
+  state.notifications.unshift({ text:'🚨 Pedido de socorro ativado!', sub:'Mensagem enviada para responsáveis', time:'Agora', type:'urgent', icon:'🚨' });
+  saveState();
+  document.getElementById('notifDot').style.display='block';
+}
+
+// ===== NOTIFICATIONS =====
+function toggleNotifPanel() {
+  const panel = document.getElementById('notifPanel');
+  state.notifOpen = !state.notifOpen;
+  if (state.notifOpen) {
+    panel.classList.add('open');
+    renderNotifications();
+    document.getElementById('notifDot').style.display='none';
+  } else {
+    panel.classList.remove('open');
+  }
+}
+
+function renderNotifications() {
+  document.getElementById('notifList').innerHTML = state.notifications.length ? state.notifications.map(n => `
+    <div class="notif-item ${n.type}">
+      <div class="notif-icon">${n.icon}</div>
+      <div class="notif-text">${n.text}</div>
+      <div class="notif-sub">${n.sub}</div>
+      <div class="notif-time">${n.time}</div>
+    </div>
+  `).join('') : '<div class="empty-state"><div class="empty-state-icon">🔔</div><div class="empty-state-text">Sem notificações</div></div>';
+}
+
+function startNotifTimer() {
+  setInterval(() => {
+    const now = new Date();
+    const hhmm = now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    state.tasks.forEach(t => {
+      if (!t.done && t.time && t.reminder) {
+        const [h,m] = t.time.split(':').map(Number);
+        const taskMins = h*60+m;
+        const nowMins = now.getHours()*60+now.getMinutes();
+        const diff = taskMins - nowMins;
+        if (diff === parseInt(t.reminder)) {
+          const notif = { text:`⏰ ${t.name} em ${t.reminder} minutos`, sub:`Tarefa agendada para ${t.time}`, time:'Agora', type:'unread', icon:'⏰' };
+          state.notifications.unshift(notif);
+          document.getElementById('notifDot').style.display='block';
+          showToast(`⏰ Lembrete: ${t.name} em ${t.reminder} min`, 'warning');
+        }
+      }
+    });
+  }, 60000);
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle('dark', state.darkMode);
+  const t1 = document.getElementById('themeToggle');
+  const t2 = document.getElementById('themeToggle2');
+  if (t1) t1.classList.toggle('on', state.darkMode);
+  if (t2) t2.classList.toggle('on', state.darkMode);
+  saveState();
+}
+
+// ===== SIDEBAR =====
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ===== TOAST =====
+function showToast(msg, type='') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = msg;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity='0'; toast.style.transform='translateX(120%)'; toast.style.transition='all 0.4s'; setTimeout(()=>toast.remove(), 400); }, 3500);
+}
+
+// ===== SOUND =====
+function playSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(800, ctx.currentTime);
+    osc.frequency.setValueAtTime(600, ctx.currentTime + 0.1);
+    osc.frequency.setValueAtTime(900, ctx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.4);
+  } catch(e) {}
+}
+
+// ===== HELPERS =====
+function getCategoryColor(cat) {
+  const map = { med:{bg:'var(--blue-subtle)',c:'var(--blue)'}, health:{bg:'var(--green-subtle)',c:'var(--green-dark)'}, hygiene:{bg:'var(--orange-subtle)',c:'var(--orange)'}, activity:{bg:'var(--gray-100)',c:'var(--gray-600)'}, other:{bg:'var(--gray-100)',c:'var(--gray-600)'} };
+  return map[cat] || map.other;
+}
+function getCategoryEmoji(cat) {
+  const map = { med:'💊', health:'❤️', hygiene:'🚿', activity:'🏃', other:'📌' };
+  return map[cat] || '📌';
+}
+function getCategoryLabel(cat) {
+  const map = { med:'Remédio', health:'Saúde', hygiene:'Higiene', activity:'Atividade', other:'Outro' };
+  return map[cat] || 'Outro';
+}
+function clearAllData() {
+  if (confirm('Tem certeza? Isso removerá todos os dados de demonstração.')) {
+    state.tasks=[]; state.family=[]; state.consults=[]; state.waHistory=[]; state.activity=[]; state.notifications=[];
+    saveState();
+    showToast('Dados limpos!', 'warning');
+    renderDashboard();
+  }
+}
+
+// ===== INIT =====
+loadState();
+if (state.darkMode) {
+  document.body.classList.add('dark');
+  const t1 = document.getElementById('themeToggle');
+  if (t1) t1.classList.add('on');
+}
+
+// Demo hint
+setTimeout(() => {
+  if (document.getElementById('screen-landing').classList.contains('active')) {
+    showToast('💡 Demo: Use demo@responsavel.com / 123456', '');
+  }
+}, 1500);
+</script>
+</body>
+</html>
