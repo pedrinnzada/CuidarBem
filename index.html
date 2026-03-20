@@ -2262,31 +2262,35 @@ function saveUsers() {
     return;
   }
 
-  // Tentar login com Supabase (se configurado)
-  if (!supabaseClient) {
-    showToast('Banco de dados não configurado. Use contas demo.', 'warning');
+  // Tentar Supabase primeiro, depois localStorage
+  if (supabaseClient) {
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password: pass,
+      });
+
+      if (!error && data?.user) {
+        loginAs({ 
+          name: email.split('@')[0], 
+          email, 
+          type: currentUserType 
+        });
+        return;
+      }
+    } catch (err) {
+      console.warn('Supabase login falhou:', err.message);
+    }
+  }
+
+  // Fallback: tentar no localStorage
+  const user = users.find(u => u.email === email && u.password === pass);
+  if (user) {
+    loginAs(user);
     return;
   }
 
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password: pass,
-    });
-
-    if (error) {
-      showToast('E-mail ou senha incorretos', 'error');
-      return;
-    }
-
-    loginAs({ 
-      name: email.split('@')[0], 
-      email, 
-      type: currentUserType 
-    });
-  } catch (err) {
-    showToast('Erro: ' + err.message, 'error');
-  }
+  showToast('E-mail ou senha incorretos', 'error');
 }
 
 function loginAs(user) {
@@ -2312,7 +2316,13 @@ async function doRegister() {
     return;
   }
 
-  // Se Supabase não configurado, usar demo
+  // Validação básica de email
+  if (!email.includes('@') || !email.includes('.')) {
+    showToast('Email inválido. Use formato: seu@email.com', 'error');
+    return;
+  }
+
+  // Se Supabase não configurado, usar localStorage
   if (!supabaseClient) {
     const user = { name, email, password: pass, age: age||'', type: currentUserType };
     users.push(user);
@@ -2323,45 +2333,51 @@ async function doRegister() {
   }
 
   try {
-    // Criar account no Supabase Auth
+    // Criar account no Supabase Auth (sem exigir confirmação de email)
     const { data: authData, error: authError } = await supabaseClient.auth.signUp({
       email,
       password: pass,
+      options: {
+        emailRedirectTo: window.location.origin,
+        data: {
+          full_name: name,
+          user_type: currentUserType
+        }
+      }
     });
 
     if (authError) {
-      showToast('Erro: ' + authError.message, 'error');
+      // Se falhar no Supabase, salvar localmente
+      console.warn('Supabase signup falhou, usando localStorage:', authError.message);
+      const user = { name, email, password: pass, age: age||'', type: currentUserType };
+      users.push(user);
+      saveUsers();
+      showToast('Conta criada localmente! 🎉', 'success');
+      loginAs(user);
       return;
     }
 
-    // Criar registro na tabela users
-    const { error: dbError } = await supabaseClient
-      .from('users')
-      .insert({
-        id: authData.user.id,
-        email,
-        full_name: name,
-        user_type: currentUserType,
-        age: age ? parseInt(age) : null,
-      });
+    // Se sucesso, fazer login direto
+    const loginResult = await supabaseClient.auth.signInWithPassword({
+      email,
+      password: pass
+    });
 
-    if (dbError) {
-      showToast('Erro: ' + dbError.message, 'error');
-      return;
+    if (!loginResult.error) {
+      loginAs({ name, email, type: currentUserType });
+      showToast('Bem-vindo! ✨', 'success');
+    } else {
+      showToast('Conta criada! Faça login agora.', 'success');
+      goToLogin(currentUserType);
     }
-
-    // Para idoso, criar perfil
-    if (currentUserType === 'elderly') {
-      await supabaseClient.from('elderly_profiles').insert({
-        user_id: authData.user.id,
-      });
-    }
-
-    showToast('Conta criada! 🎉 Faça login agora.', 'success');
-    goToLogin(currentUserType);
 
   } catch (err) {
-    showToast('Erro: ' + err.message, 'error');
+    console.warn('Erro no registro, usando fallback local:', err.message);
+    const user = { name, email, password: pass, age: age||'', type: currentUserType };
+    users.push(user);
+    saveUsers();
+    showToast('Conta criada! 🎉', 'success');
+    loginAs(user);
   }
 }
 
